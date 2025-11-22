@@ -25,7 +25,9 @@ python -m venv venv
 source venv/bin/activate
 
 # install the repo
+python -m pip install --upgrade pip
 python -m pip install ".[dev]"
+python -m pip install ".[onnxruntime]"
 
 # download SpaCy model
 python -m spacy download en_core_web_trf
@@ -44,7 +46,10 @@ python -m coverage run -m pytest .
 
 We use `black` code style.
 
-You can run `pre-commit run --all-files` to run all linters.
+You can run `pre-commit` to run all linters.
+```bash
+pre-commit run --show-diff-on-failure --color=always --all-files
+```
 
 ## Documentation
 
